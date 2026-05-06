@@ -1,0 +1,36 @@
+{
+  "group_urls": [
+    "https://www.facebook.com/groups/YOUR_GROUP_ID"
+  ],
+  "time_window_hours": 24,
+  "budget_ideal_min": 20000,
+  "budget_ideal_max": 25000,
+  "budget_hard_min": 18000,
+  "budget_hard_max": 27500,
+  "office_location": "Gachibowli",
+  "mcp_command": ["npx", "@nickytonline/chrome-devtools-mcp"],
+  "preferences": {
+    "gated_community": "preferred",
+    "diet": "non-vegetarian",
+    "gender": "male",
+    "preferred_areas": [],
+    "avoid_areas": [],
+    "room_type": "any_private",
+    "preferred_flat_types": ["2BHK", "3BHK", "4BHK"]
+  },
+  "models": {
+    "extractor": {
+      "provider": "moonshot",
+      "id": "kimi-k2",
+      "base_url": "https://api.moonshot.ai/v1",
+      "api_key_env": "MOONSHOT_API_KEY"
+    },
+    "selector_discovery": {
+      "provider": "moonshot",
+      "id": "kimi-k2",
+      "base_url": "https://api.moonshot.ai/v1",
+      "api_key_env": "MOONSHOT_API_KEY"
+    }
+  },
+  "output_file": "listings.xlsx"
+}

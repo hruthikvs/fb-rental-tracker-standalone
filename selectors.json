@@ -1,0 +1,15 @@
+{
+  "feed_container": "div[role=\"feed\"]",
+  "post_item": "div[role=\"feed\"] > div",
+  "post_text_selector": "div[dir=\"auto\"]",
+  "post_text_strategy": "longest",
+  "post_link_pattern": "/posts/",
+  "expand_button_texts": ["see more"],
+  "timestamp_relative_regex": "^(\\d+)([mhd])$",
+  "min_post_text_length": 40,
+  "scroll_steps": 30,
+  "scroll_px_per_step": 700,
+  "scroll_delay_ms": 1000,
+  "_discovered_at": "2026-05-07",
+  "_note": "Verified live on facebook.com/groups feed. If scrape returns 0 posts, run: python bootstrap_selectors.py"
+}
