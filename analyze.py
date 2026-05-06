@@ -51,7 +51,7 @@ def _make_agent(cfg: dict):
         sys.exit(1)
 
     model = OpenAILike(
-        id=model_cfg.get("id", "kimi-k2"),
+        id=model_cfg.get("id", "kimi-k2.5"),
         api_key=api_key,
         base_url=model_cfg.get("base_url", "https://api.moonshot.ai/v1"),
     )

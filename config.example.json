@@ -21,13 +21,13 @@
   "models": {
     "extractor": {
       "provider": "moonshot",
-      "id": "kimi-k2",
+      "id": "kimi-k2.5",
       "base_url": "https://api.moonshot.ai/v1",
       "api_key_env": "MOONSHOT_API_KEY"
     },
     "selector_discovery": {
       "provider": "moonshot",
-      "id": "kimi-k2",
+      "id": "kimi-k2.5",
       "base_url": "https://api.moonshot.ai/v1",
       "api_key_env": "MOONSHOT_API_KEY"
     }

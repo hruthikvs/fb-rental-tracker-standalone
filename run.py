@@ -49,9 +49,9 @@ def _print_summary(cfg: dict):
     top_score    = posts[0]["match_score"] if posts else 0
 
     print()
-    print("━" * 50)
-    print("  FB Rentals — Run complete")
-    print("━" * 50)
+    print("-" * 50)
+    print("  FB Rentals -- Run complete")
+    print("-" * 50)
     print(f"  Posts scraped (raw):   {raw_count}")
     print(f"  After filters:         {len(posts)}")
     print(f"  Broker-flagged:        {broker_total}"
@@ -60,7 +60,7 @@ def _print_summary(cfg: dict):
           f"Doubt: {broker_counts['Doubt']})")
     print(f"  Top match score:       {top_score}")
     print(f"  Output: {EXCEL_PATH}")
-    print("━" * 50)
+    print("-" * 50)
 
     top3 = posts[:3]
     if top3:
@@ -72,9 +72,9 @@ def _print_summary(cfg: dict):
             rent     = p.get("total_monthly", 0)
             room     = p.get("room_type", "")
             flag     = p.get("broker_flag", "None")
-            flag_str = f" — {flag} broker" if flag != "None" else ""
-            print(f"  {i}. [{p['match_score']}] {label} — ₹{rent:,}/mo — {room}{flag_str}")
-    print("━" * 50)
+            flag_str = f" - {flag} broker" if flag != "None" else ""
+            print(f"  {i}. [{p['match_score']}] {label} - Rs{rent:,}/mo - {room}{flag_str}")
+    print("-" * 50)
     print()
     print("Open listings.xlsx to review.")
     print("Use the Feedback column to correct broker flags — edit prompts/extractor.md to tune extraction.")
