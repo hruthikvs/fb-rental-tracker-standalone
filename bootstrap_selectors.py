@@ -34,8 +34,8 @@ def _make_agent():
         api_key=api_key,
         base_url="https://api.moonshot.ai/v1",
     )
-    system_prompt = PROMPT_PATH.read_text(encoding="utf-8")
-    return Agent(model=model, system_prompt=system_prompt)
+    system_message = PROMPT_PATH.read_text(encoding="utf-8")
+    return Agent(model=model, system_message=system_message)
 
 
 async def _discover(group_url: str, mcp_command: list[str]) -> dict:

@@ -44,7 +44,8 @@ def _make_agent(cfg: dict):
     from agno.models.openai.like import OpenAILike
 
     model_cfg = cfg.get("models", {}).get("extractor", {})
-    api_key   = os.environ.get("MOONSHOT_API_KEY") or os.environ.get("EXTRACTOR_API_KEY")
+    key_env   = model_cfg.get("api_key_env", "MOONSHOT_API_KEY")
+    api_key   = os.environ.get(key_env)
     if not api_key:
         print("ERROR: MOONSHOT_API_KEY not set in environment / .env")
         sys.exit(1)
@@ -54,8 +55,8 @@ def _make_agent(cfg: dict):
         api_key=api_key,
         base_url=model_cfg.get("base_url", "https://api.moonshot.ai/v1"),
     )
-    system_prompt = PROMPT_PATH.read_text(encoding="utf-8")
-    return Agent(model=model, system_prompt=system_prompt, response_model=ListingExtraction)
+    system_message = PROMPT_PATH.read_text(encoding="utf-8")
+    return Agent(model=model, system_message=system_message, output_schema=ListingExtraction)
 
 
 def extract_all(cfg: dict) -> list[dict]:
@@ -76,8 +77,13 @@ def extract_all(cfg: dict) -> list[dict]:
 
         try:
             response = agent.run(text)
-            extraction: ListingExtraction = response.content
-            data = extraction.model_dump()
+            extraction = response.content
+            if isinstance(extraction, ListingExtraction):
+                data = extraction.model_dump()
+            elif isinstance(extraction, dict):
+                data = extraction
+            else:
+                data = json.loads(str(extraction))
         except Exception as e:
             print(f"    WARNING: extraction failed ({e}), skipping post.")
             continue
@@ -93,7 +99,7 @@ def extract_all(cfg: dict) -> list[dict]:
     EXTRACTED_PATH.write_text(
         json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    print(f"Extracted {len(results)} posts → {EXTRACTED_PATH}")
+    print(f"Extracted {len(results)} posts -> {EXTRACTED_PATH}")
     return results
 
 
